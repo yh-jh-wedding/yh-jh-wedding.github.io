@@ -100,6 +100,7 @@
   var form = $('#form'), guests = 0, sending = false;
   function drawGuests() {
     $('#guests').textContent = guests + '명';
+    $('#total').textContent = '본인 포함 총 ' + (guests + 1) + '명';
     $('[data-step="-1"]').disabled = guests <= 0; $('[data-step="1"]').disabled = guests >= 10;
   }
   function resetForm() { if (sending) return; form.hidden = false; $('#done').hidden = true; $('#err').textContent = ''; drawGuests(); }
@@ -157,11 +158,28 @@
       var more = document.createElement('span'); more.className = 'more'; more.innerHTML = '<b>+' + (N - SHOWN) + '</b>더 보기';
       b.append(more); b.setAttribute('aria-label', '사진 더 보기, 전체 ' + N + '장');
     }
-    b.onclick = function () { open('viewer'); jump(i, false); }; $('#grid').append(b);
+    b.onclick = function () { open('viewer'); jump(i, false); warm(i); }; $('#grid').append(b);
   })(i);
+  // 큰 사진이 도착하기 전에는 작은 사진을 먼저 보여주고, 실패하면 다시 받습니다.
+  function load(k, next) {
+    var s = track.children[k - 1], im = s && s.firstChild, tries = 0;
+    if (!im || im.getAttribute('src')) { if (next) next(); return; }
+    im.onload = function () { im.classList.add('ok'); if (next) next(); };
+    im.onerror = function () { if (++tries < 4) setTimeout(function () { im.src = src(k) + '?r=' + tries; }, tries * 1000); else if (next) next(); };
+    im.src = src(k);
+  }
+  // 크게 보기를 열면 나머지 사진도 가까운 순서로 한 장씩 미리 받아둡니다.
+  var warmed = false;
+  function warm(from) {
+    if (warmed) return; warmed = true;
+    var q = [];
+    for (var k = 1; k <= N; k++) { track.children[k - 1].style.backgroundImage = 'url(' + src(k, '_s') + ')'; q.push(k); }
+    q.sort(function (a, b) { return Math.abs(a - from) - Math.abs(b - from); });
+    (function step() { if (q.length) load(q.shift(), step); })();
+  }
   function mark(i) {
     idx = i; $('#count').textContent = i + ' / ' + N;
-    [i, i + 1, i - 1, i + 2].forEach(function (k) { var im = track.children[k - 1] && track.children[k - 1].firstChild; if (im && !im.getAttribute('src')) im.src = src(k); });
+    [i, i + 1, i - 1, i + 2].forEach(function (k) { load(k); });
     $('.prev').hidden = i === 1; $('.next').hidden = i === N;
   }
   function jump(i, smooth) {
@@ -193,7 +211,7 @@
       var link = { mobileWebUrl: url, webUrl: url };
       $('#shareBtn').textContent = '카카오톡으로 전하기';
       $('#shareBtn').onclick = function () {
-        Kakao.Share.sendDefault({ objectType: 'feed', content: { title: title, description: desc, imageUrl: new URL('assets/img/og.jpg', url).href, imageWidth: 1200, imageHeight: 630, link: link }, buttons: [{ title: '청첩장 보기', link: link }] });
+        Kakao.Share.sendDefault({ objectType: 'feed', content: { title: title, description: desc, imageUrl: new URL('assets/img/share.jpg', url).href, imageWidth: 800, imageHeight: 800, link: link }, buttons: [{ title: '청첩장 보기', link: link }] });
       };
     });
   }

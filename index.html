@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Pinyon+Script&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <main class="page" id="page">
@@ -216,7 +216,8 @@
         <label><input type="radio" name="attend" value="불참"><span>참석이 어려워요</span></label></div></fieldset>
       <div class="field"><label for="name">성함</label><input id="name" name="name" type="text" maxlength="30" autocomplete="name" placeholder="참석자 본인 성함"></div>
       <div class="field" id="guestsField"><span id="gl">함께 오시는 분 <small>(본인 제외)</small></span>
-        <div class="step" role="group" aria-labelledby="gl"><button type="button" data-step="-1" aria-label="한 명 줄이기">−</button><output id="guests">0명</output><button type="button" data-step="1" aria-label="한 명 늘리기">+</button></div></div>
+        <div class="step" role="group" aria-labelledby="gl"><button type="button" data-step="-1" aria-label="한 명 줄이기">−</button><output id="guests">0명</output><button type="button" data-step="1" aria-label="한 명 늘리기">+</button></div>
+        <p class="total" id="total" aria-live="polite"></p></div>
       <p class="err" id="err" role="alert"></p>
       <button class="btn btn-brown" type="submit" id="submit">전달하기</button>
       <p class="tiny">입력하신 내용은 참석 확인에만 사용합니다.</p>
@@ -245,7 +246,7 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="config.js?v=3"></script>
-<script src="script.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
