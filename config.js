@@ -6,7 +6,7 @@ window.WEDDING = {
   siteUrl: 'https://yh-jh-wedding.github.io/',
 
   // 구글 시트 연동 주소 (README.md 의 "RSVP 연결하기" 참고). 비어 있으면 저장되지 않습니다.
-  rsvpUrl: '',
+  rsvpUrl: 'https://script.google.com/macros/s/AKfycbxBCzRhFf9gqtYqvM91j3UVJyujQvEWxLs2i6MBJy8PuuL2qiwAlR_u6pYIDXNWj9SV/exec',
 
   // 네이버 지도 Client ID. 넣으면 오시는 길에 네이버 지도가 나옵니다. (README.md 참고)
   naverMapKey: 'uy5k4q4ygu',
