@@ -103,7 +103,13 @@
     $('#total').textContent = '본인 포함 총 ' + (guests + 1) + '명';
     $('[data-step="-1"]').disabled = guests <= 0; $('[data-step="1"]').disabled = guests >= 10;
   }
-  function resetForm() { if (sending) return; form.hidden = false; $('#done').hidden = true; $('#err').textContent = ''; drawGuests(); }
+  function resetForm() {
+    if (sending) return;
+    form.hidden = false; $('#done').hidden = true; $('#err').textContent = '';
+    // 지난번에 고른 '참석이 어려워요'가 남아 인원 칸이 숨은 채로 열리지 않게 합니다.
+    $$('[name="attend"]', form).forEach(function (r) { if (r.value === '불참') r.checked = false; });
+    $('#guestsField').hidden = false; drawGuests();
+  }
   $$('[data-step]').forEach(function (b) { b.onclick = function () { guests = Math.max(0, Math.min(10, guests + Number(b.dataset.step))); drawGuests(); }; });
   form.addEventListener('change', function () { $('#err').textContent = ''; $('#guestsField').hidden = form.elements.attend.value === '불참'; });
   function finish(title, msg) { form.hidden = true; $('#done').hidden = false; $('#doneT').textContent = title; $('#doneMsg').textContent = msg; if (cur) $('#doneT').focus(); }
