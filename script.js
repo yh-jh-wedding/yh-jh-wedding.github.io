@@ -99,6 +99,7 @@
   /* ── RSVP ── */
   var form = $('#form'), guests = 0, sending = false;
   function drawGuests() {
+    $('#guestsField').hidden = form.elements.attend.value !== '참석'; // 참석을 고른 뒤에만 인원을 묻습니다.
     $('#guests').textContent = guests + '명';
     $('#total').textContent = '본인 포함 총 ' + (guests + 1) + '명';
     $('[data-step="-1"]').disabled = guests <= 0; $('[data-step="1"]').disabled = guests >= 10;
@@ -106,12 +107,10 @@
   function resetForm() {
     if (sending) return;
     form.hidden = false; $('#done').hidden = true; $('#err').textContent = '';
-    // 지난번에 고른 '참석이 어려워요'가 남아 인원 칸이 숨은 채로 열리지 않게 합니다.
-    $$('[name="attend"]', form).forEach(function (r) { if (r.value === '불참') r.checked = false; });
-    $('#guestsField').hidden = false; drawGuests();
+    drawGuests();
   }
   $$('[data-step]').forEach(function (b) { b.onclick = function () { guests = Math.max(0, Math.min(10, guests + Number(b.dataset.step))); drawGuests(); }; });
-  form.addEventListener('change', function () { $('#err').textContent = ''; $('#guestsField').hidden = form.elements.attend.value === '불참'; });
+  form.addEventListener('change', function () { $('#err').textContent = ''; drawGuests(); });
   function finish(title, msg) { form.hidden = true; $('#done').hidden = false; $('#doneT').textContent = title; $('#doneMsg').textContent = msg; if (cur) $('#doneT').focus(); }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -129,7 +128,7 @@
       .then(function (r) { return r.json(); })
       .then(function (r) {
         if (!r.ok) throw new Error(r.error);
-        store.set('rsvpDone', '1'); form.reset(); guests = 0; $('#guestsField').hidden = false;
+        store.set('rsvpDone', '1'); form.reset(); guests = 0; drawGuests();
         finish('감사합니다', yes ? '3월 6일, 기쁜 마음으로 기다리겠습니다.' : '전해주신 마음 소중히 간직하겠습니다.');
       })
       .catch(function () { err.textContent = '전달하지 못했습니다. 잠시 후 다시 시도해주세요.'; })
