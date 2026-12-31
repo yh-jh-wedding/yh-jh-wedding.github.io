@@ -206,9 +206,9 @@
     script('https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(C.naverMapKey), function () {
       if (!window.naver || !naver.maps) return;
       box.hidden = false;
-      var at = new naver.maps.LatLng(37.45157, 126.94896);
+      var at = new naver.maps.LatLng(37.4487, 126.951);
       // 페이지를 스크롤하다 지도에 걸리지 않도록 한 손가락 이동은 끄고, 확대·축소만 켭니다.
-      var map = new naver.maps.Map(box, { center: at, zoom: 16, draggable: false, scrollWheel: false, zoomControl: true, zoomControlOptions: { position: naver.maps.Position.TOP_RIGHT, style: naver.maps.ZoomControlStyle.SMALL } });
+      var map = new naver.maps.Map(box, { center: at, zoom: 17, draggable: false, scrollWheel: false, zoomControl: true, zoomControlOptions: { position: naver.maps.Position.TOP_RIGHT, style: naver.maps.ZoomControlStyle.SMALL } });
       new naver.maps.Marker({ map: map, position: at, title: '이라운지 서울대점' });
     });
   } else noMap('네이버 지도 자리입니다. (Client ID를 넣으면 표시됩니다)');
