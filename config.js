@@ -5,10 +5,10 @@ window.WEDDING = {
   // 배포 주소. 예: 'https://아이디.github.io/저장소이름/'  (비워두면 현재 주소를 사용)
   siteUrl: 'https://yh-jh-wedding.github.io/',
 
-  // 구글 시트 연동 주소 (README.md 의 "RSVP 연결하기" 참고). 비어 있으면 저장되지 않습니다.
+  // 구글 시트 연동 주소. 비어 있으면 저장되지 않습니다.
   rsvpUrl: 'https://script.google.com/macros/s/AKfycbxBCzRhFf9gqtYqvM91j3UVJyujQvEWxLs2i6MBJy8PuuL2qiwAlR_u6pYIDXNWj9SV/exec',
 
-  // 네이버 지도 Client ID. 넣으면 오시는 길에 네이버 지도가 나옵니다. (README.md 참고)
+  // 네이버 지도 Client ID. 넣으면 오시는 길에 네이버 지도가 나옵니다.
   naverMapKey: 'uy5k4q4ygu',
 
   // 카카오 JavaScript 키 (선택). 넣으면 사진과 버튼이 있는 카카오톡 카드로 공유됩니다.
